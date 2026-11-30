@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BITM | Examination Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="home-page">
+
+    <header class="bitm-header">
+        <div class="bitm-brand">
+            <img src="{{ url_for('static', filename='bitm-logo.png') }}"
+                 alt="BITM Logo"
+                 class="bitm-logo"
+                 onerror="this.style.display='none';">
+
+            <div class="bitm-college-name">
+                BALLARI INSTITUTE OF TECHNOLOGY &amp;<br>
+                MANAGEMENT, Bellary-583104
+            </div>
+        </div>
+    </header>
+
+    <main class="bitm-home-layout">
+
+        <!-- LEFT BLACK SECTION -->
+        <section class="bitm-welcome-section">
+
+            <div class="welcome-content">
+
+                <span class="welcome-label">COLLEGE EXAMINATION PORTAL</span>
+
+                <h1>Welcome to BITM</h1>
+
+                <p class="college-description">
+                    Ballari Institute of Technology &amp; Management (BITM),
+                    Bellary, is an autonomous college established in 1997,
+                    affiliated to VTU, Belgaum and approved by AICTE and
+                    Government of Karnataka.
+                </p>
+
+                <p class="portal-description">
+                    The Examination Management System provides a centralized
+                    platform for managing faculty timetables, examination
+                    schedules, examination halls and invigilator allocation.
+                </p>
+
+                <div class="notice-board">
+
+                    <div class="notice-heading">
+                        <span class="notice-icon">i</span>
+                        <h2>Notice Board</h2>
+                    </div>
+
+                    <div class="notice-item">
+                        <span class="notice-info">i</span>
+                        <div>
+                            <strong>Examination Portal</strong>
+                            <p>
+                                Welcome to the BITM Examination Management
+                                System. Access examination-related information
+                                and faculty services through the portal.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="notice-item">
+                        <span class="notice-info">i</span>
+                        <div>
+                            <strong>Faculty Updates</strong>
+                            <p>
+                                Faculty members can log in to view their
+                                timetables, examination duties and notifications.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- RIGHT BLUE LOGIN SECTION -->
+        <section class="bitm-login-section">
+
+            <div class="login-content">
+
+                <span class="login-eyebrow">BITM DIGITAL CAMPUS</span>
+
+                <h2>Login to Your Account</h2>
+
+                <p class="login-description">
+                    Select your portal to continue
+                </p>
+
+                <div class="home-login-cards">
+
+                    <div class="home-login-card">
+
+                        <div class="login-card-icon">A</div>
+
+                        <div class="login-card-content">
+                            <h3>Administrator Portal</h3>
+                            <p>
+                                Manage faculty, examinations, halls
+                                and invigilator allocation.
+                            </p>
+                        </div>
+
+                        <a href="{{ url_for('login', role='admin') }}"
+                           class="home-login-button">
+                            Admin Login
+                            <span>→</span>
+                        </a>
+
+                    </div>
+
+                    <div class="home-login-card">
+
+                        <div class="login-card-icon">F</div>
+
+                        <div class="login-card-content">
+                            <h3>Faculty Portal</h3>
+                            <p>
+                                View your profile, class timetable,
+                                assigned duties and notifications.
+                            </p>
+                        </div>
+
+                        <a href="{{ url_for('login', role='faculty') }}"
+                           class="home-login-button">
+                            Faculty Login
+                            <span>→</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="login-security-note">
+                    Secure access for authorized college users
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="bitm-footer">
+        <span>Copyright © Ballari Institute of Technology &amp; Management</span>
+        <span>Examination Management System</span>
+    </footer>
+
+</body>
+</html>

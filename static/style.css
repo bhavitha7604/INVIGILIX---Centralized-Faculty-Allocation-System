@@ -1,0 +1,1348 @@
+
+/* =========================================================
+   BITM EXAMINATION MANAGEMENT SYSTEM
+   COMPLETE STYLESHEET
+   Theme: Sky Blue + Black + White
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Raleway:wght@500;600;700&display=swap');
+
+:root {
+    --blue: #00a9ee;
+    --blue-dark: #0086bd;
+    --blue-deep: #06587a;
+    --navy: #073b57;
+    --tint: #eaf6fc;
+    --bg: #eef5f9;
+    --surface: #ffffff;
+    --text: #22384a;
+    --muted: #6b7f90;
+    --border: #d9e5ec;
+    --success: #168a4a;
+    --danger: #d63b45;
+    --topbar-h: 58px;
+    --sidebar-w: 250px;
+    --shadow: 0 3px 14px rgba(0,60,100,.10);
+}
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Nunito', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    font-size: 15px;
+}
+
+h1, h2, h3 {
+    font-family: 'Raleway', 'Nunito', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 3px solid rgba(0,169,238,.45);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   TOP BAR
+========================================================= */
+
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--topbar-h);
+    background: var(--blue);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 16px;
+    z-index: 200;
+    box-shadow: 0 2px 8px rgba(0,60,100,.25);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: 0;
+    color: #fff;
+    font-size: 26px;
+    line-height: 1;
+    padding: 4px 8px;
+}
+
+.topbar-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--blue-dark);
+    display: grid;
+    place-items: center;
+    font: 700 11px 'Raleway', sans-serif;
+    flex-shrink: 0;
+}
+
+.topbar-title {
+    font: 600 15px/1.2 'Raleway', sans-serif;
+    letter-spacing: .2px;
+    text-transform: uppercase;
+    min-width: 0;
+}
+
+.topbar-sub {
+    margin-left: auto;
+    font-size: 13px;
+    opacity: .9;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+    position: fixed;
+    top: var(--topbar-h);
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-w);
+    background: var(--navy);
+    color: #fff;
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 150;
+    transition: transform .25s;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    padding: 0 10px;
+}
+
+.sidebar > p,
+.sidebar-subtitle {
+    padding: 0 10px 14px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #9fd6ee;
+    border-bottom: 1px solid rgba(255,255,255,.14);
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,.14);
+    margin-bottom: 6px;
+}
+
+.sidebar-brand h2 {
+    padding: 0;
+    font-size: 17px;
+}
+
+.sidebar-brand p {
+    font-size: 12px;
+    color: #9fd6ee;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: grid;
+    place-items: center;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 50%;
+    font: 700 13px 'Raleway', sans-serif;
+}
+
+.sidebar-label {
+    padding: 16px 10px 8px;
+    font-size: 11px;
+    color: #7fb8d3;
+    font-weight: 700;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    color: #d4e8f3;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background .15s, transform .15s;
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,.09);
+    transform: translateX(3px);
+}
+
+.sidebar a.active {
+    background: var(--blue);
+    color: #fff;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,.14);
+}
+
+.sidebar-bottom a {
+    color: #ffd3d3;
+}
+
+.nav-overlay {
+    display: none;
+}
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.main-content {
+    margin-left: var(--sidebar-w);
+    padding: calc(var(--topbar-h) + 26px) 30px 40px;
+    min-height: 100vh;
+}
+
+.page-header {
+    margin-bottom: 22px;
+}
+
+.page-header h1 {
+    font-size: 25px;
+    color: var(--blue-deep);
+    font-weight: 700;
+}
+
+.page-header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================================================
+   DASHBOARD CARDS
+========================================================= */
+
+.dashboard-cards,
+.report-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.card,
+.dash-card,
+.report-card,
+.stat-card {
+    background: var(--surface);
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--blue);
+}
+
+.card h3,
+.dash-card h3,
+.report-card h3 {
+    font: 600 13px 'Nunito', sans-serif;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.card h2,
+.dash-card h2,
+.report-card h2 {
+    font-size: 28px;
+    color: var(--blue-deep);
+}
+
+/* =========================================================
+   CONTENT CARDS
+========================================================= */
+
+.content-card,
+.allocation-card,
+.hall-card,
+.filter-card,
+.table-card,
+.exam-card {
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+}
+
+.content-card h2,
+.allocation-card h2,
+.hall-card h2,
+.filter-card h2,
+.table-card h2,
+.exam-card h2 {
+    font-size: 19px;
+    color: var(--blue-deep);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--tint);
+}
+
+.status-note {
+    background: var(--tint);
+    border-left: 4px solid var(--blue);
+    padding: 12px 14px;
+    border-radius: 4px;
+    margin-bottom: 18px;
+    color: var(--blue-deep);
+}
+
+/* =========================================================
+   FORMS
+========================================================= */
+
+.form-grid,
+.allocation-form,
+.hall-form-grid,
+.exam-form-grid,
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label,
+.filter-grid label,
+.allocation-form label {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--blue-deep);
+}
+
+input[type=text],
+input[type=email],
+input[type=tel],
+input[type=password],
+input[type=number],
+input[type=date],
+select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--text);
+    min-height: 44px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(0,169,238,.18);
+}
+
+.time-note {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.form-actions {
+    margin-top: 18px;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.btn,
+.primary-btn,
+.allocation-btn,
+.hall-submit,
+button[type=submit] {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 11px 24px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    transition: background .15s, transform .2s, box-shadow .2s;
+}
+
+.btn:hover,
+.primary-btn:hover,
+.allocation-btn:hover,
+.hall-submit:hover,
+button[type=submit]:hover {
+    background: var(--blue-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0,100,160,.2);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* =========================================================
+   FACULTY LIVE SEARCH
+========================================================= */
+
+.faculty-dropdown {
+    position: relative;
+}
+
+.faculty-results {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+    z-index: 50;
+}
+
+.faculty-option,
+.no-faculty {
+    padding: 10px 12px;
+    cursor: pointer;
+}
+
+.faculty-option:hover {
+    background: var(--tint);
+}
+
+.no-faculty {
+    color: var(--muted);
+    cursor: default;
+}
+
+/* =========================================================
+   TABLES
+========================================================= */
+
+.table-wrapper,
+.table-container,
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+}
+
+th {
+    background: var(--blue);
+    color: #fff;
+    text-align: left;
+    padding: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+tbody tr:nth-child(even) {
+    background: #f6fbfe;
+}
+
+tbody tr:hover {
+    background: var(--tint);
+}
+
+.capacity-badge {
+    background: var(--tint);
+    color: var(--blue-deep);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   FACULTY PROFILE
+========================================================= */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.profile-item {
+    background: var(--tint);
+    padding: 14px;
+    border-radius: 4px;
+    border-left: 4px solid var(--blue);
+}
+
+.profile-item label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.profile-item strong {
+    color: var(--blue-deep);
+    word-break: break-word;
+}
+
+/* =========================================================
+   FLASH MESSAGES
+========================================================= */
+
+.message,
+.flash,
+.flash-message {
+    padding: 12px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.message.success,
+.flash.success,
+.flash-message.success {
+    background: #e5f6ec;
+    color: var(--success);
+    border-left: 4px solid var(--success);
+}
+
+.message.error,
+.flash.error,
+.flash-message.error {
+    background: #fdeced;
+    color: var(--danger);
+    border-left: 4px solid var(--danger);
+}
+
+/* =========================================================
+   NOTIFICATIONS
+========================================================= */
+
+.notification-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 4px;
+    padding: 14px;
+    margin-top: 14px;
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.notification-header span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.notification-card button {
+    margin-top: 10px;
+    padding: 8px 16px;
+}
+
+.notification-read {
+    color: var(--success);
+    font-weight: 700;
+}
+
+/* =========================================================
+   REPORT ACTIONS
+========================================================= */
+
+.report-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.report-actions button,
+.report-actions a {
+    margin: 0;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* =========================================================
+   BITM HOMEPAGE
+========================================================= */
+
+body.home-page {
+    background: #050505;
+    color: #ffffff;
+    min-height: 100vh;
+    font-family: 'Nunito', Arial, sans-serif;
+}
+
+.bitm-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60%;
+    min-height: 105px;
+    background: #050505;
+    display: flex;
+    align-items: flex-start;
+    padding: 18px 40px;
+    z-index: 5;
+}
+
+.bitm-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.bitm-logo {
+    width: 65px;
+    height: 48px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 4px;
+}
+
+.bitm-college-name {
+    color: #ffffff;
+    font-family: 'Raleway', sans-serif;
+    font-size: clamp(17px, 2.1vw, 29px);
+    line-height: 1.15;
+    font-weight: 600;
+}
+
+.bitm-home-layout {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    min-height: calc(100vh - 40px);
+}
+
+/* LEFT BLACK SECTION */
+
+.bitm-welcome-section {
+    background: #050505;
+    display: flex;
+    align-items: center;
+    padding: 125px 40px 45px;
+}
+
+.welcome-content {
+    width: 100%;
+    max-width: 760px;
+}
+
+.welcome-label {
+    color: #00a9ee;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.welcome-content h1 {
+    font-family: 'Raleway', sans-serif;
+    font-size: clamp(28px, 3.2vw, 43px);
+    font-weight: 600;
+    margin: 12px 0 18px;
+    color: #ffffff;
+}
+
+.college-description,
+.portal-description {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #e8e8e8;
+    margin-bottom: 12px;
+}
+
+/* NOTICE BOARD */
+
+.notice-board {
+    margin-top: 32px;
+    background: #ffffff;
+    color: #24384a;
+    padding: 25px 28px;
+    border-left: 6px solid #00a9ee;
+    border-radius: 5px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.25);
+}
+
+.notice-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.notice-heading h2 {
+    font-size: 23px;
+    font-weight: 500;
+    color: #173c55;
+}
+
+.notice-icon,
+.notice-info {
+    width: 25px;
+    height: 25px;
+    border: 1.5px solid #00a9ee;
+    color: #00a9ee;
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.notice-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 15px 12px;
+    border: 1px solid #e3e8ed;
+    margin-top: 10px;
+}
+
+.notice-item strong {
+    font-size: 14px;
+    color: #173c55;
+}
+
+.notice-item p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #647586;
+    margin-top: 4px;
+}
+
+/* RIGHT BLUE SECTION */
+
+.bitm-login-section {
+    background: #00a9ee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 125px 35px 45px;
+}
+
+.login-content {
+    width: 100%;
+    max-width: 440px;
+}
+
+.login-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #e9f8ff;
+}
+
+.login-content > h2 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 29px;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 12px 0 5px;
+}
+
+.login-description {
+    color: #e7f7ff;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+/* HOMEPAGE LOGIN CARDS */
+
+.home-login-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.home-login-card {
+    background: rgba(0,119,177,.55);
+    border: 1px solid rgba(255,255,255,.22);
+    padding: 21px;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0,60,100,.16);
+    transition: transform .2s ease, background .2s ease;
+}
+
+.home-login-card:hover {
+    transform: translateY(-3px);
+    background: rgba(0,119,177,.72);
+}
+
+.login-card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0086bd;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.login-card-content h3 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 19px;
+    color: #ffffff;
+    margin-bottom: 7px;
+}
+
+.login-card-content p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #f0faff;
+    margin-bottom: 17px;
+}
+
+.home-login-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    color: #007eae;
+    padding: 11px 16px;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.home-login-button:hover {
+    background: #e8f7ff;
+    transform: translateX(3px);
+}
+
+.home-login-button span {
+    font-size: 19px;
+}
+
+.login-security-note {
+    text-align: center;
+    color: #e5f7ff;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+/* HOMEPAGE FOOTER */
+
+.bitm-footer {
+    min-height: 40px;
+    background: #444444;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 20px;
+    font-size: 12px;
+}
+
+/* =========================================================
+   LOGIN PAGE - PREMIUM BITM BLUE DESIGN
+========================================================= */
+
+body.login-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 35px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Nunito', Arial, sans-serif;
+    color: #173b55;
+
+    background:
+        radial-gradient(circle at 15% 15%, rgba(255,255,255,.20), transparent 30%),
+        radial-gradient(circle at 85% 85%, rgba(0,77,130,.25), transparent 35%),
+        linear-gradient(135deg, #00a9ee 0%, #078acb 55%, #056baf 100%);
+}
+
+/* COLLEGE NAME */
+
+.login-inst {
+    width: 100%;
+    max-width: 440px;
+    margin-bottom: 22px;
+    color: #ffffff;
+    font-family: 'Raleway', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: .5px;
+    text-align: center;
+    text-transform: uppercase;
+    text-shadow: 0 2px 5px rgba(0,50,90,.2);
+}
+
+/* LOGIN CARD */
+
+.login-card {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 38px 35px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0,43,80,.25);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.login-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 22px 48px rgba(0,43,80,.30);
+}
+
+.login-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #00a9ee, #006eb5);
+}
+
+/* LOGIN ICON */
+
+.login-card .brand-icon {
+    display: grid;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00aeef, #0074b7);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    box-shadow: 0 5px 15px rgba(0,137,200,.25);
+}
+
+/* LOGIN HEADING */
+
+.login-card h1,
+.login-card h2 {
+    color: #07577e;
+    font-family: 'Raleway', sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.login-subtitle {
+    color: #75899a;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+/* LOGIN FORM */
+
+.login-card .form-group {
+    margin-bottom: 20px;
+}
+
+.login-card .form-group label {
+    display: block;
+    color: #234e68;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* LOGIN INPUTS */
+
+.login-card input[type="text"],
+.login-card input[type="email"],
+.login-card input[type="password"],
+.login-card input[type="tel"] {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 15px;
+    color: #183c53;
+    background: #f5faff;
+    border: 1.5px solid #d7e8f2;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color .25s ease,
+                box-shadow .25s ease,
+                background .25s ease;
+}
+
+.login-card input::placeholder {
+    color: #9aabb9;
+}
+
+.login-card input:hover {
+    border-color: #72c8ed;
+}
+
+.login-card input:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #009fe3;
+    box-shadow: 0 0 0 4px rgba(0,159,227,.13);
+}
+
+/* LOGIN BUTTON */
+
+.login-card .btn,
+.login-card button[type="submit"],
+.login-card input[type="submit"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 49px;
+    margin-top: 12px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #00a9ee, #0078bd);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(0,125,190,.20);
+    transition: transform .25s ease,
+                box-shadow .25s ease,
+                background .25s ease;
+}
+
+.login-card .btn:hover,
+.login-card button[type="submit"]:hover,
+.login-card input[type="submit"]:hover {
+    background: linear-gradient(135deg, #008bd0, #005f9f);
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(0,100,165,.30);
+}
+
+.login-card .btn:active,
+.login-card button[type="submit"]:active,
+.login-card input[type="submit"]:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 7px rgba(0,100,165,.20);
+}
+
+/* BACK TO HOME */
+
+.back-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .2s ease, transform .2s ease;
+}
+
+.back-link:hover {
+    color: #e0f6ff;
+    transform: translateX(-4px);
+    text-decoration: underline;
+}
+
+/* LOGIN ERROR AND SUCCESS MESSAGES */
+
+.login-card .message,
+.login-card .flash,
+.login-card .flash-message {
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.login-card .message.success,
+.login-card .flash.success {
+    background: #e5f6ec;
+    color: #168a4a;
+}
+
+.login-card .message.error,
+.login-card .flash.error {
+    background: #fdeced;
+    color: #d63b45;
+}
+
+/* CHECKBOX */
+
+.login-card input[type="checkbox"] {
+    accent-color: #008fd0;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN - TABLETS
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    .topbar-sub {
+        display: none;
+    }
+
+    .topbar-title {
+        font-size: 12px;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+        width: 78%;
+        max-width: 280px;
+    }
+
+    body.nav-open .sidebar {
+        transform: none;
+    }
+
+    body.nav-open .nav-overlay {
+        display: block;
+        position: fixed;
+        inset: var(--topbar-h) 0 0 0;
+        background: rgba(0,0,0,.45);
+        z-index: 120;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: calc(var(--topbar-h) + 18px) 14px 30px;
+    }
+
+    .content-card,
+    .allocation-card,
+    .hall-card,
+    .filter-card,
+    .table-card,
+    .exam-card {
+        padding: 16px;
+    }
+
+    .page-header h1 {
+        font-size: 21px;
+    }
+
+    /* HOMEPAGE TABLET */
+
+    .bitm-home-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .bitm-header {
+        position: relative;
+        width: 100%;
+        min-height: 90px;
+        padding: 16px 22px;
+    }
+
+    .bitm-welcome-section {
+        padding: 35px 25px;
+    }
+
+    .bitm-login-section {
+        padding: 40px 25px;
+    }
+
+    .welcome-content {
+        max-width: none;
+    }
+
+    .login-content {
+        max-width: 600px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN - MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .dashboard-cards,
+    .report-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .card h2,
+    .dash-card h2,
+    .report-card h2 {
+        font-size: 22px;
+    }
+
+    .form-grid,
+    .allocation-form,
+    .hall-form-grid,
+    .exam-form-grid,
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-actions > * {
+        flex: 1 1 100%;
+    }
+
+    /* HOMEPAGE MOBILE */
+
+    .bitm-header {
+        padding: 14px;
+    }
+
+    .bitm-brand {
+        gap: 10px;
+    }
+
+    .bitm-logo {
+        width: 48px;
+        height: 40px;
+    }
+
+    .bitm-college-name {
+        font-size: 15px;
+    }
+
+    .bitm-welcome-section {
+        padding: 28px 17px;
+    }
+
+    .bitm-login-section {
+        padding: 32px 17px;
+    }
+
+    .welcome-content h1 {
+        font-size: 29px;
+    }
+
+    .notice-board {
+        padding: 18px 15px;
+    }
+
+    .bitm-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* LOGIN MOBILE */
+
+    body.login-page {
+        padding: 25px 15px;
+    }
+
+    .login-inst {
+        font-size: 16px;
+    }
+
+    .login-card {
+        padding: 32px 22px;
+        border-radius: 10px;
+    }
+
+    .login-card h1,
+    .login-card h2 {
+        font-size: 23px;
+    }
+}
+
+/* =========================================================
+   PRINT STYLES
+========================================================= */
+
+@media print {
+
+    .topbar,
+    .sidebar,
+    .filter-card,
+    .report-actions,
+    .nav-overlay {
+        display: none !important;
+    }
+
+    .main-content {
+        margin: 0 !important;
+        padding: 10px !important;
+    }
+
+    body {
+        background: #ffffff;
+    }
+}

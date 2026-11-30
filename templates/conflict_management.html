@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Conflict Management | EMS</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        .conflict-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .conflict-summary .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 8px;
+            border-top: 4px solid #00a9ee;
+            box-shadow: 0 3px 14px rgba(0,60,100,.10);
+        }
+
+        .summary-card h3 {
+            color: #647586;
+            font-size: 14px;
+        }
+
+        .summary-card h2 {
+            color: #07577e;
+            font-size: 30px;
+            margin-top: 8px;
+        }
+
+        .summary-card.danger {
+            border-top-color: #dc4545;
+        }
+
+        .summary-card.warning {
+            border-top-color: #e6a23c;
+        }
+
+        .conflict-card {
+            background: #fff;
+            border: 1px solid #dce7ef;
+            border-left: 5px solid #dc4545;
+            border-radius: 7px;
+            padding: 18px;
+            margin: 15px 0;
+            box-shadow: 0 3px 12px rgba(0,50,90,.06);
+        }
+
+        .conflict-card.medium {
+            border-left-color: #e6a23c;
+        }
+
+        .conflict-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .conflict-card h3 {
+            color: #07577e;
+            font-size: 17px;
+        }
+
+        .conflict-card p {
+            margin: 7px 0;
+            color: #43596b;
+        }
+
+        .conflict-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .high {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .medium-status {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .no-conflicts {
+            padding: 25px;
+            background: #e8f7ef;
+            color: #176b3a;
+            border-left: 5px solid #21a366;
+            border-radius: 6px;
+        }
+
+        @media(max-width:600px) {
+            .conflict-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="topbar">
+
+    <div class="topbar-logo">EMS</div>
+
+    <div class="topbar-title">
+        Ballari Institute of Technology & Management
+    </div>
+
+</div>
+
+<aside class="sidebar">
+
+    <div class="sidebar-brand">
+
+        <div class="brand-icon">EMS</div>
+
+        <div>
+            <h2>EMS Portal</h2>
+            <p>Administrator</p>
+        </div>
+
+    </div>
+
+    <div class="sidebar-label">MAIN MENU</div>
+
+    <a href="{{ url_for('admin_dashboard') }}">
+        Dashboard
+    </a>
+
+    <a href="{{ url_for('faculty_management') }}">
+        Faculty Management
+    </a>
+
+    <a href="{{ url_for('timetable_management') }}">
+        Timetable Management
+    </a>
+
+    <a href="{{ url_for('examination_management') }}">
+        Examination Management
+    </a>
+
+    <a href="{{ url_for('hall_management') }}">
+        Hall Management
+    </a>
+
+    <a href="{{ url_for('duty_allocation') }}">
+        Duty Allocation
+    </a>
+
+    <a href="{{ url_for('conflict_management') }}" class="active">
+        Conflict Management
+    </a>
+
+    <a href="{{ url_for('reports') }}">
+        Reports
+    </a>
+
+    <div class="sidebar-bottom">
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+    </div>
+
+</aside>
+
+<main class="main-content">
+
+    <div class="page-header">
+
+        <h1>Conflict Management</h1>
+
+        <p>
+            Identify faculty double bookings, hall clashes and
+            examination timetable conflicts.
+        </p>
+
+    </div>
+
+    <div class="conflict-summary">
+
+        <div class="summary-card">
+            <h3>Total Conflicts</h3>
+            <h2>{{ total_conflicts }}</h2>
+        </div>
+
+        <div class="summary-card danger">
+            <h3>High Priority</h3>
+            <h2>{{ high_count }}</h2>
+        </div>
+
+        <div class="summary-card warning">
+            <h3>Timetable Clashes</h3>
+            <h2>{{ medium_count }}</h2>
+        </div>
+
+    </div>
+
+    <div class="content-card">
+
+        <h2>Detected Scheduling Conflicts</h2>
+
+        <p style="color:#718496;margin-bottom:18px;">
+            The system checks saved examination duties against
+            other allocations and faculty timetables.
+        </p>
+
+        {% if conflicts %}
+
+            {% for item in conflicts %}
+
+                <div class="conflict-card
+                    {% if item.severity == 'Medium' %}medium{% endif %}">
+
+                    <div class="conflict-top">
+
+                        <h3>{{ item.type }}</h3>
+
+                        {% if item.severity == 'High' %}
+
+                            <span class="conflict-status high">
+                                High Priority
+                            </span>
+
+                        {% else %}
+
+                            <span class="conflict-status medium-status">
+                                Medium Priority
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <p>
+                        <strong>Faculty:</strong>
+                        {{ item.faculty }}
+                    </p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        {{ item.date }}
+                    </p>
+
+                    <p>
+                        <strong>Time:</strong>
+                        {{ item.time }}
+                    </p>
+
+                    <p>{{ item.details }}</p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="no-conflicts">
+
+                <strong>No conflicts detected!</strong>
+
+                <br>
+
+                All currently saved examination duties are clear
+                according to the available duty and timetable records.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</main>
+
+</body>
+</html>
